@@ -60,11 +60,11 @@ public final class Constants {
 	public static final String COLUMN_LOT_GIRL = "Lot Fete";
 
 	public static final List<String> INTERNATIONAL_COLUMNS = List.of(
-			"IOI", "IMO", "CEOI", "BOI", COLUMN_LOT_SENIOR, "EJOI", "JBOI", COLUMN_LOT_JUNIOR
+			"IOI", "IMO", "CEOI", "BOI", "BMO", COLUMN_LOT_SENIOR, "EJOI", "JBOI", "JBMO", COLUMN_LOT_JUNIOR
 	);
 
 	/** Columns of maths contests; every other column is informatics. */
-	public static final List<String> MATHS_COLUMNS = List.of("IMO");
+	public static final List<String> MATHS_COLUMNS = List.of("IMO", "BMO", "JBMO");
 
 	/** The international columns of one subject, or of every subject for SUBJECT_ALL. */
 	public static List<String> internationalColumns(String subject) {
