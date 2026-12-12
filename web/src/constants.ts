@@ -3,9 +3,10 @@
 export const CONTEST_ONI = 'ONI';
 export const CONTEST_ONM = 'ONM';
 export const CONTEST_LOT = 'LOT';
+export const CONTEST_IOI = 'IOI';
+export const CONTEST_IMO = 'IMO';
 export const COUNTRY_ROMANIA = 'Romania';
 export const GRADE_INTERNATIONAL = 1;
-export const CONTEST_DEFAULT_HISTORY = 'IOI';
 
 export const MIN_GRADE = 5;
 export const MAX_GRADE = 12;
@@ -22,9 +23,15 @@ export const SUBJECT_DEFAULT = SUBJECT_INFORMATICS;
    domain.Constants.SUBJECT_ALL. */
 export const SUBJECT_ALL = 'All';
 export const STORED_SUBJECTS = [SUBJECT_INFORMATICS, SUBJECT_MATHS] as const;
-export const SUBJECTS = [SUBJECT_INFORMATICS, SUBJECT_MATHS, SUBJECT_ALL] as const;
-export type Subject = typeof SUBJECTS[number];
+export const SUBJECTS = [SUBJECT_INFORMATICS, SUBJECT_MATHS] as const;
+export const SUBJECTS_AGGREGATE = [...SUBJECTS, SUBJECT_ALL] as const;
+export type Subject = typeof SUBJECTS_AGGREGATE[number];
 export const SUBJECT_SELECTED_DEFAULT: Subject = SUBJECT_INFORMATICS;
+
+export const CONTEST_DEFAULT_HISTORY: Record<string, string> = {
+  [SUBJECT_INFORMATICS]: CONTEST_IOI,
+  [SUBJECT_MATHS]: CONTEST_IMO
+};
 
 /* National olympiads: one sheet per grade, results carry an institution. */
 export const NATIONAL_CONTESTS: Record<string, string> = {

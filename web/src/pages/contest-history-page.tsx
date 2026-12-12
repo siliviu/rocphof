@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useNavigate} from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getAllContests, getResultsForContestName } from '../api/rest';
 import { Contest, isInternational, matchesSubject } from '../model/contest';
@@ -17,6 +17,7 @@ interface Edition {
 
 export const ContestHistoryPage = () => {
     const { name: nameParam } = useParams();
+    const navigate = useNavigate();
     const { t } = useTranslation();
     const [results, setResults] = useState<Result[]>([]);
     const [contests, setContests] = useState<Contest[] | null>(null);
@@ -29,24 +30,28 @@ export const ContestHistoryPage = () => {
             .catch(() => setContests([]));
     }, []);
 
-    /* International contests of the selected subject. With none (maths has no
-       international contests archived yet) the page says so rather than
-       falling back to an informatics contest. */
     const names = useMemo(() => contests === null ? [] :
-        [...new Set(contests.filter(c => isInternational(c) && matchesSubject(c, subject)).map(contest => contest.name))].sort()
+            Array.from(new Set(contests.filter(c => isInternational(c) && matchesSubject(c, subject))
+                .map(contest => contest.name)))
+                .sort()
         , [contests, subject]);
 
-    /* The default contest, or the first one of the subject if it has no such contest. */
-    const name = nameParam ?? (names.includes(CONTEST_DEFAULT_HISTORY) || !names.length ? CONTEST_DEFAULT_HISTORY : names[0]);
-    const nameShown = contests !== null && names.includes(name);
+    const name = names.length === 0 ? undefined :
+        (nameParam && names.includes(nameParam) ? nameParam : CONTEST_DEFAULT_HISTORY[subject!] ?? names[0]);
 
     useEffect(() => {
-        setLoading(true);
-        getResultsForContestName(name)
-            .then(setResults)
-            .catch(() => setResults([]))
-            .finally(() => setLoading(false));
-    }, [name]);
+        if (!name) return;
+
+        if (name !== nameParam) {
+            navigate(`/history/${encodeURIComponent(name)}`, { replace: true });
+        } else {
+            setLoading(true);
+            getResultsForContestName(name)
+                .then(setResults)
+                .catch(() => setResults([]))
+                .finally(() => setLoading(false));
+        }
+    }, [name, nameParam]);
 
     /* One call returns every edition; the nested contest on each result is
        enough to group them, newest first. */
@@ -78,7 +83,7 @@ export const ContestHistoryPage = () => {
         </>;
     }
 
-    if (!editions.length || !nameShown) {
+    if (!editions.length) {
         return <NotFoundPanel messageKey={'ContestNotFound'} />;
     }
 

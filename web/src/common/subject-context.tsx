@@ -1,12 +1,12 @@
 import { ReactNode, useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { SUBJECTS, SUBJECT_SELECTED_DEFAULT, Subject } from '../constants';
+import {SUBJECT_SELECTED_DEFAULT, Subject, SUBJECTS_AGGREGATE} from '../constants';
 import { SubjectContext } from './subject';
 
 const STORAGE_KEY = 'subject';
 
 const parseSubject = (raw: string | null): Subject | null =>
-    SUBJECTS.includes(raw as Subject) ? raw as Subject : null;
+    SUBJECTS_AGGREGATE.includes(raw as Subject) ? raw as Subject : null;
 
 /* The subject every page shows: Informatics, Maths, or both. Kept site-wide
    rather than per page, so moving from a ranking to a person or an institution

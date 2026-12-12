@@ -12,8 +12,13 @@ import "../styles/top-panel.css";
 
 /* Pages the subject choice does nothing on: the title page (search and links
    only) and a single contest, which already belongs to one subject. */
-const showsSubject = (pathname: string) =>
-  pathname !== "/" && !pathname.startsWith("/contest/");
+const showSubjects = (pathname: string) =>
+  (pathname !== "/" && !pathname.startsWith("/contest/"));
+
+const showAggregate = (pathname: string) =>
+    !pathname.startsWith("/person/") &&
+    !pathname.startsWith("/contests") &&
+    !pathname.startsWith("/history");
 
 export const TopPanel = () => {
   const { t, i18n } = useTranslation();
@@ -67,7 +72,7 @@ export const TopPanel = () => {
             {t("ROCPHOF")}
           </Link>
         </p>
-        {showsSubject(pathname) && <SubjectSelector />}
+        { showSubjects(pathname) && <SubjectSelector aggregate={showAggregate(pathname)} /> }
       </div>
       <img
         src={isDark ? darkIcon : lightIcon}

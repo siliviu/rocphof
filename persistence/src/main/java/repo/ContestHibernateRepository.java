@@ -2,7 +2,6 @@ package repo;
 
 import domain.Contest;
 import org.hibernate.Session;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Repository;
 import repo.utils.HibernateUtils;
 
@@ -12,9 +11,7 @@ import java.util.List;
 public class ContestHibernateRepository implements ContestRepository {
 	@Override
 	public Contest add(Contest elem) {
-		HibernateUtils.getSessionFactory().inTransaction(session -> {
-			session.persist(elem);
-		});
+		HibernateUtils.getSessionFactory().inTransaction(session -> session.persist(elem));
 		try (Session session = HibernateUtils.getSessionFactory().openSession()) {
 			return session.createQuery("from Contest where id=(select max(id) from Contest)", Contest.class).uniqueResult();
 		}
@@ -54,9 +51,10 @@ public class ContestHibernateRepository implements ContestRepository {
 	@Override
 	public Contest findNext(Contest contest) {
 		try (Session session = HibernateUtils.getSessionFactory().openSession()) {
-			List<Contest> contests = session.createQuery("from Contest where year > ?1 and name=?2 order by year", Contest.class)
+			List<Contest> contests = session.createQuery("from Contest where year > ?1 and name=?2 and subject=?3 order by year", Contest.class)
 					.setParameter(1, contest.getYear())
 					.setParameter(2, contest.getName())
+					.setParameter(3, contest.getSubject())
 					.getResultList();
 			if (contests.isEmpty())
 				return null;
@@ -67,9 +65,10 @@ public class ContestHibernateRepository implements ContestRepository {
 	@Override
 	public Contest findPrevious(Contest contest) {
 		try (Session session = HibernateUtils.getSessionFactory().openSession()) {
-			List<Contest> contests = session.createQuery("from Contest where year < ?1 and name=?2 order by year desc", Contest.class)
+			List<Contest> contests = session.createQuery("from Contest where year < ?1 and name=?2 and subject=?3 order by year desc", Contest.class)
 					.setParameter(1, contest.getYear())
 					.setParameter(2, contest.getName())
+					.setParameter(3, contest.getSubject())
 					.getResultList();
 			if (contests.isEmpty())
 				return null;

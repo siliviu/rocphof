@@ -1,18 +1,23 @@
-import { useTranslation } from 'react-i18next';
-import { SUBJECTS } from '../../constants';
-import { useSubject } from '../subject';
+import {useTranslation} from 'react-i18next';
+import {SUBJECTS, SUBJECTS_AGGREGATE} from '../../constants';
+import {useSubject} from '../subject';
 import '../styles/segmented.css';
 
 /* Site-wide switch between Informatics, Maths and both, shown under the title
    in the top panel on every page. Buttons rather than links, since the choice is not part
    of the page's URL. */
-export const SubjectSelector = () => {
-    const { t } = useTranslation();
-    const { subject, setSubject } = useSubject();
 
+interface SubjectSelectorParams {
+    aggregate: boolean;
+}
+
+export const SubjectSelector = ({aggregate}: SubjectSelectorParams) => {
+    const {t} = useTranslation();
+    const {subject, setSubject} = useSubject();
+    const subjects = aggregate ? SUBJECTS_AGGREGATE : SUBJECTS;
     return (
         <div className='segmented' role='radiogroup' aria-label={t('Subject.label')}>
-            {SUBJECTS.map(option => (
+            {subjects.map(option => (
                 <button
                     key={option}
                     type='button'

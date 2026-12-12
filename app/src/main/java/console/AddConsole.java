@@ -58,7 +58,7 @@ public class AddConsole implements CommandLineRunner {
 	}
 
 	private void add(int year, String name, String subject, String path, int mergeId) throws Exception {
-		Contest contest = new Contest(year, name, subject, null, null, null, 0, null, null, null);
+		Contest contest = new Contest(year, name, subject, null, null, null, null, null, null, null);
 		addService.addDataFromFile(path, contest);
 		Scanner in = new Scanner(System.in);
 		List<Integer> replies = new ArrayList<>();
