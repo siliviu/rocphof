@@ -64,7 +64,7 @@ public final class Constants {
 	);
 
 	/** Columns of maths contests; every other column is informatics. */
-	public static final List<String> MATHS_COLUMNS = List.of("IMO", "BMO", "JBMO");
+	public static final List<String> MATHS_COLUMNS = List.of("IMO", "BMO", COLUMN_LOT_SENIOR, "JBMO", COLUMN_LOT_JUNIOR);
 
 	/** The international columns of one subject, or of every subject for SUBJECT_ALL. */
 	public static List<String> internationalColumns(String subject) {
