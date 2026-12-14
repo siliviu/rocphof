@@ -1,6 +1,8 @@
 package domain;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
 
 public final class Constants {
 	public static final String CONTEST_ONI = "ONI";
@@ -60,20 +62,28 @@ public final class Constants {
 	public static final String COLUMN_LOT_GIRL = "Lot Fete";
 
 	public static final List<String> INTERNATIONAL_COLUMNS = List.of(
-			"IOI", "IMO", "CEOI", "BOI", "BMO", COLUMN_LOT_SENIOR, "EJOI", "JBOI", "JBMO", COLUMN_LOT_JUNIOR
+			"IOI", "IMO", "CEOI", "BMO", COLUMN_LOT_SENIOR,
+			"EJOI", "JBOI", "JBMO", COLUMN_LOT_JUNIOR
 	);
 
-	/** Columns of maths contests; every other column is informatics. */
-	public static final List<String> MATHS_COLUMNS = List.of("IMO", "BMO", COLUMN_LOT_SENIOR, "JBMO", COLUMN_LOT_JUNIOR);
+	private static final Map<String, String> COLUMN_SUBJECT = Map.of(
+			"IOI", SUBJECT_INFORMATICS,
+			"IMO", SUBJECT_MATHS,
+			"CEOI", SUBJECT_INFORMATICS,
+			"EJOI", SUBJECT_INFORMATICS,
+			"JBOI", SUBJECT_INFORMATICS,
+			"BMO", SUBJECT_MATHS,
+			"JBMO", SUBJECT_MATHS
+	);
 
-	/** The international columns of one subject, or of every subject for SUBJECT_ALL. */
 	public static List<String> internationalColumns(String subject) {
-		if (subject == null || subject.isBlank() || SUBJECT_ALL.equals(subject))
+		if (subject == null || subject.isBlank() || SUBJECT_ALL.equals(subject)) {
 			return INTERNATIONAL_COLUMNS;
-		boolean maths = SUBJECT_MATHS.equals(subject);
-		return INTERNATIONAL_COLUMNS.stream().filter(c -> MATHS_COLUMNS.contains(c) == maths).toList();
+		}
+		return INTERNATIONAL_COLUMNS.stream()
+				.filter(col -> !COLUMN_SUBJECT.containsKey(col) || subject.equals(COLUMN_SUBJECT.get(col)))
+				.toList();
 	}
-
 	/**
 	 * Columns that award no medals, so only their participation count is worth
 	 * showing. The LOT selections are attendance, not a podium.
